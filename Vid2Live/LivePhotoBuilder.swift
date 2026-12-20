@@ -267,9 +267,7 @@ enum LivePhotoBuilder {
                     while input.isReadyForMoreMediaData {
                         if let sample = output.copyNextSampleBuffer() {
                             if !input.append(sample) {
-                                box.store(LivePhotoError.writerFailed(
-                                    input.error?.localizedDescription ?? "append failed"
-                                ))
+                                box.store(LivePhotoError.writerFailed("appending a sample failed"))
                                 reader.cancelReading()
                                 input.markAsFinished()
                                 group.leave()
@@ -325,10 +323,10 @@ enum LivePhotoBuilder {
 
         var formatDescription: CMMetadataFormatDescription?
         let status = CMMetadataFormatDescriptionCreateWithMetadataSpecifications(
-            kCFAllocatorDefault,
-            kCMMetadataFormatType_Boxed,
-            [specification] as CFArray,
-            &formatDescription
+            allocator: kCFAllocatorDefault,
+            metadataType: kCMMetadataFormatType_Boxed,
+            metadataSpecifications: [specification] as CFArray,
+            formatDescriptionOut: &formatDescription
         )
 
         guard status == noErr, let formatDescription else {
