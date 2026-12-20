@@ -1,0 +1,42 @@
+name: Vid2Live
+options:
+  bundleIdPrefix: com.vid2live
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    SWIFT_EMIT_LOC_STRINGS: NO
+targets:
+  Vid2Live:
+    type: application
+    platform: iOS
+    sources:
+      - path: Vid2Live
+        excludes:
+          - "Info.plist"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.vid2live.app
+        PRODUCT_NAME: Vid2Live
+        INFOPLIST_FILE: Vid2Live/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+schemes:
+  Vid2Live:
+    build:
+      targets:
+        Vid2Live: all
+    run:
+      config: Debug
+    archive:
+      config: Release
